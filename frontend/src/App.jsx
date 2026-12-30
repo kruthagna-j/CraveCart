@@ -1,3 +1,4 @@
+
 import { useEffect, useMemo, useState } from "react";
 import {
   ShoppingBag,
@@ -12,8 +13,7 @@ import {
 } from "lucide-react";
 import "./style.css";
 
-<<<<<<< HEAD
-const API = "http://cravecart-ks3f.onrender.com/api";
+const API = "https://cravecart-backend-76.vercel.app/api";
 
 const money = (n) => `₹${Number(n).toFixed(0)}`;
 
@@ -30,13 +30,6 @@ const getImageUrl = (image) => {
 
   return `${FRONTEND_URL}/${image.replace(/^\/+/, "")}`;
 };
-=======
-const API = "http://localhost:5000/api";
-
-const money = (n) => `₹${Number(n).toFixed(0)}`;
-
-const DEFAULT_IMAGE = "/images/food-placeholder.jpg";
->>>>>>> 5f850773f8395ba7e0f064fca9ef996f0a377232
 
 const blank = {
   name: "",
@@ -437,7 +430,7 @@ export default function App() {
                       {/* FOOD IMAGE */}
                       <div className="food-visual">
                         <img
-                          src={item.image || DEFAULT_IMAGE}
+                          src={getImageUrl(item.image)}
                           alt={item.name}
                           onError={handleImageError}
                         />
@@ -531,7 +524,7 @@ export default function App() {
                       {order.items.map((item, index) => (
                         <span className="order-item-line" key={index}>
                           <img
-                            src={item.image || DEFAULT_IMAGE}
+                            src={getImageUrl(item.image)}
                             alt={item.name}
                             className="order-food-image"
                             onError={handleImageError}
@@ -740,7 +733,7 @@ export default function App() {
                     <div className="cart-item" key={item.id}>
                       <img
                         className="cart-emoji"
-                        src={item.image || DEFAULT_IMAGE}
+                        src={getImageUrl(item.image)}
                         alt={item.name}
                         onError={handleImageError}
                       />
