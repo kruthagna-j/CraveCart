@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import "./style.css";
 
-const API = "https://cravecart-backend-76.vercel.app/api";
+const API = "https://cravecart-backend-nlkj.onrender.com/api";
 
 const money = (n) => `₹${Number(n).toFixed(0)}`;
 
